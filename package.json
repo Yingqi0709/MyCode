@@ -1,0 +1,22 @@
+{
+  "name": "lerms-login",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "LERMS 高校实验室设备共享平台 · 登录页（前端展示版）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "element-plus": "^2.9.1",
+    "pinia": "^2.3.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.5"
+  }
+}
