@@ -3,9 +3,9 @@
 > 高校实验室设备共享平台（LERMS）的前端登录页 —— 纯黑底、黑白玻璃质感、星空粒子 + 光带视频背景、编排式入场动效。
 > **Vue 3 + Vite + Element Plus**，独立仓库，`npm run dev` 即可运行，不依赖后端。
 
-![登录全流程：输入账号密码 → 登录 → 成功态](docs/login-flow.webp)
+![LERMS 登录页首屏（1440×900）](docs/login-hero.jpg)
 
-*动图为 1440×900 / 12fps 的 animated WebP（约 5 MB）。嫌大或想看清细节，可以看 [MP4 高清版](docs/login-flow.mp4)（H.264，约 4.6 MB）。*
+*截图按 1440×900 抓取（2× 像素密度渲染后缩放），点击可看原图。*
 
 ---
 
@@ -18,9 +18,24 @@
 - **动效**：整页元素按 0.08s → 1.44s 的节奏逐个入场，标题用遮罩上滑、徽标用 pop、表单用整行上浮；`prefers-reduced-motion` 下全部关闭并直接落到终态。
 - **交互**：`点学生/教师/设备管理员/系统管理员` 一键填账号密码；密码可见切换；登录中按钮变「登录中…」；登录成功后在原位换成 `✓ 李欣 登录成功 · 退出登录`，不跳空白页。
 
-![首屏入场与模块胶囊悬停](docs/login-entry.webp)
+### 登录流程
 
-*首屏入场：视频光带 + 三层星尘 + 元素依次落位；鼠标移到顶部胶囊时有一道扫光。*
+**① 填写账号密码**（演示账号一键填充，输入框聚焦描边提亮）
+
+![填写账号密码](docs/login-typing.jpg)
+
+**② 登录成功**：表单原位换成结果态，并弹出「欢迎回来，李欣」
+
+![登录成功](docs/login-success.jpg)
+
+<details>
+<summary>移动端（390×844）</summary>
+
+<img src="docs/login-mobile.jpg" width="320" alt="移动端登录页" />
+
+窄屏下中部模块胶囊收起、登录行竖排、按钮拉满、底部卖点纵向排列。
+
+</details>
 
 ---
 
@@ -71,10 +86,11 @@ npm run preview   # 本地预览打包结果
 
 ```
 .
-├── docs/
-│   ├── login-flow.webp    登录全流程动图（README 用）
-│   ├── login-entry.webp   首屏入场动图
-│   └── *.mp4              同内容的高清视频版
+├── docs/                  页面截图（README 用）
+│   ├── login-hero.jpg     首屏
+│   ├── login-typing.jpg   填写账号密码
+│   ├── login-success.jpg  登录成功态
+│   └── login-mobile.jpg   移动端
 ├── public/
 │   ├── fonts/             Inter / Instrument Serif 本地字体
 │   └── media/             hero.mp4（1920×1080 光带视频）+ 首帧 poster
@@ -120,7 +136,7 @@ npm run preview   # 本地预览打包结果
 - 本仓库是 LERMS 项目的**前端登录页部分**（作者：王瑛淇），从完整项目中剥离出来单独展示；后端（Spring Boot）与其余页面不在本仓库。
 - 为了能独立跑演示，登录接口换成了本地 mock，并补了一行登录成功态；视觉与交互与原页面一致。
 - 背景光带视频与字体为项目素材；字体 Inter、Instrument Serif 遵循 SIL Open Font License。
-- 动图录制方式：Chrome DevTools Protocol 逐帧抓取（1440×900、DPR 2），ffmpeg 重采样为 12fps 后输出 animated WebP / H.264。
+- 截图方式：headless Chrome 通过 DevTools Protocol 以 2× 像素密度抓取，再缩放到 1440×900，保证文字边缘清晰。
 
 ---
 
